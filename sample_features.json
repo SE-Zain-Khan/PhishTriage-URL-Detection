@@ -1,0 +1,20 @@
+{
+  "URLLength": 31.0,
+  "DomainLength": 24.0,
+  "IsDomainIP": 0.0,
+  "TLDLength": 3.0,
+  "NoOfSubDomain": 1.0,
+  "HasObfuscation": 0.0,
+  "NoOfObfuscatedChar": 0.0,
+  "ObfuscationRatio": 0.0,
+  "NoOfLettersInURL": 18.0,
+  "LetterRatioInURL": 0.581,
+  "NoOfDegitsInURL": 0.0,
+  "DegitRatioInURL": 0.0,
+  "NoOfEqualsInURL": 0.0,
+  "NoOfQMarkInURL": 0.0,
+  "NoOfAmpersandInURL": 0.0,
+  "NoOfOtherSpecialCharsInURL": 1.0,
+  "SpacialCharRatioInURL": 0.032,
+  "IsHTTPS": 1.0
+}

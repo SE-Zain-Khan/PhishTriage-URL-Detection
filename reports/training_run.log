@@ -1,0 +1,83 @@
+Prepared data: C:\Users\user\Desktop\model\data\processed\phiusiil_set1_clean.csv
+{
+  "source_rows": 235795,
+  "invalid_or_missing_rows_removed": 0,
+  "duplicate_url_rows_removed": 425,
+  "clean_rows": 235370,
+  "feature_count": 18,
+  "labels": {
+    "0_phishing": 100520,
+    "1_legitimate": 134850
+  },
+  "unique_domains": 220086
+}
+Starting grouped hyperparameter search (18 model fits).
+Fitting 3 folds for each of 6 candidates, totalling 18 fits
+[CV] END class_weight=balanced_subsample, max_depth=40, max_features=0.5, min_samples_leaf=4, min_samples_split=2, n_estimators=200; total time=   7.8s
+[CV] END class_weight=balanced_subsample, max_depth=40, max_features=0.5, min_samples_leaf=4, min_samples_split=2, n_estimators=200; total time=   6.6s
+[CV] END class_weight=balanced_subsample, max_depth=40, max_features=0.5, min_samples_leaf=4, min_samples_split=2, n_estimators=200; total time=   6.0s
+[CV] END class_weight=None, max_depth=15, max_features=sqrt, min_samples_leaf=4, min_samples_split=5, n_estimators=100; total time=   2.0s
+[CV] END class_weight=None, max_depth=15, max_features=sqrt, min_samples_leaf=4, min_samples_split=5, n_estimators=100; total time=   2.0s
+[CV] END class_weight=None, max_depth=15, max_features=sqrt, min_samples_leaf=4, min_samples_split=5, n_estimators=100; total time=   1.9s
+[CV] END class_weight=None, max_depth=40, max_features=sqrt, min_samples_leaf=4, min_samples_split=2, n_estimators=100; total time=   1.9s
+[CV] END class_weight=None, max_depth=40, max_features=sqrt, min_samples_leaf=4, min_samples_split=2, n_estimators=100; total time=   1.9s
+[CV] END class_weight=None, max_depth=40, max_features=sqrt, min_samples_leaf=4, min_samples_split=2, n_estimators=100; total time=   1.8s
+[CV] END class_weight=None, max_depth=None, max_features=0.5, min_samples_leaf=1, min_samples_split=5, n_estimators=100; total time=   3.4s
+[CV] END class_weight=None, max_depth=None, max_features=0.5, min_samples_leaf=1, min_samples_split=5, n_estimators=100; total time=   3.4s
+[CV] END class_weight=None, max_depth=None, max_features=0.5, min_samples_leaf=1, min_samples_split=5, n_estimators=100; total time=   3.2s
+[CV] END class_weight=balanced_subsample, max_depth=40, max_features=sqrt, min_samples_leaf=2, min_samples_split=5, n_estimators=300; total time=   7.2s
+[CV] END class_weight=balanced_subsample, max_depth=40, max_features=sqrt, min_samples_leaf=2, min_samples_split=5, n_estimators=300; total time=  13.0s
+[CV] END class_weight=balanced_subsample, max_depth=40, max_features=sqrt, min_samples_leaf=2, min_samples_split=5, n_estimators=300; total time=  19.1s
+[CV] END class_weight=balanced_subsample, max_depth=15, max_features=sqrt, min_samples_leaf=1, min_samples_split=5, n_estimators=300; total time=  19.0s
+[CV] END class_weight=balanced_subsample, max_depth=15, max_features=sqrt, min_samples_leaf=1, min_samples_split=5, n_estimators=300; total time=  18.7s
+[CV] END class_weight=balanced_subsample, max_depth=15, max_features=sqrt, min_samples_leaf=1, min_samples_split=5, n_estimators=300; total time=  18.9s
+Best parameters: {'n_estimators': 100, 'min_samples_split': 5, 'min_samples_leaf': 1, 'max_features': 0.5, 'max_depth': None, 'class_weight': None}
+Best inner-CV phishing F1: 0.9969
+
+Held-out domain-fold metrics:
+{
+  "accuracy": 0.9976632536007137,
+  "phishing_precision": 0.999400539514437,
+  "phishing_recall": 0.995125348189415,
+  "phishing_f1": 0.9972583619959124,
+  "confusion_matrix_class_order": [
+    "phishing (0)",
+    "legitimate (1)"
+  ],
+  "confusion_matrix": [
+    [
+      20006,
+      98
+    ],
+    [
+      12,
+      26958
+    ]
+  ],
+  "development_rows": 188296,
+  "final_test_rows": 47074,
+  "clean_rows": 235370,
+  "best_parameters": {
+    "n_estimators": 100,
+    "min_samples_split": 5,
+    "min_samples_leaf": 1,
+    "max_features": 0.5,
+    "max_depth": null,
+    "class_weight": null
+  },
+  "inner_cv_best_phishing_f1": 0.9968847210611124
+}
+
+Classification report:
+                precision    recall  f1-score   support
+
+  Phishing (0)       1.00      1.00      1.00     20104
+Legitimate (1)       1.00      1.00      1.00     26970
+
+      accuracy                           1.00     47074
+     macro avg       1.00      1.00      1.00     47074
+  weighted avg       1.00      1.00      1.00     47074
+
+
+Final model saved to: C:\Users\user\Desktop\model\models\random_forest_url_set1_tuned.joblib
+Reports saved under: C:\Users\user\Desktop\model\reports

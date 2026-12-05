@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Generated data and reports
+data/processed/*.csv
+data/splits/*.csv
+reports/*.csv
+reports/*.json
+models/*.joblib
+
+# Keep downloaded source data out of source control
+data/raw/*.csv
