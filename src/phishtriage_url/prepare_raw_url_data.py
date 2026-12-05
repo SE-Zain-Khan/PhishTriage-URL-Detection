@@ -8,7 +8,7 @@ from .config import RAW_DATA, REPORTS_DIR, PROJECT_ROOT
 from .feature_columns import DOMAIN, FEATURES, LABEL, URL
 from .url_feature_extractor import extract_url_features
 
-OUTPUT_PATH = PROJECT_ROOT / "data" / "processed" / "phiusiil_raw_url_set1.csv"
+OUTPUT_PATH = PROJECT_ROOT / "data" / "processed" / "phiusiil_raw_url_set1_psl.csv"
 
 
 def prepare_raw_url_dataset() -> pd.DataFrame:
@@ -69,9 +69,9 @@ def prepare_raw_url_dataset() -> pd.DataFrame:
             "0_phishing": int((processed[LABEL] == 0).sum()),
             "1_legitimate": int((processed[LABEL] == 1).sum()),
         },
-        "feature_source": "url_feature_extractor.extract_url_features",
+        "feature_source": "url_feature_extractor.extract_url_features with bundled PSL",
     }
-    (REPORTS_DIR / "raw_url_dataset_summary.json").write_text(
+    (REPORTS_DIR / "raw_url_psl_dataset_summary.json").write_text(
         json.dumps(summary, indent=2), encoding="utf-8"
     )
     print(f"Saved raw-URL feature dataset: {OUTPUT_PATH}")

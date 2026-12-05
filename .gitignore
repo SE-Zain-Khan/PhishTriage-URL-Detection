@@ -14,3 +14,4 @@ models/*.joblib
 
 # Keep downloaded source data out of source control
 data/raw/*.csv
+data/cache/tldextract/

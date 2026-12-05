@@ -12,7 +12,7 @@ from .config import PROJECT_ROOT, REPORTS_DIR
 from .feature_columns import DOMAIN, FEATURES, LABEL, LABEL_MAPPING, URL
 from .prepare_raw_url_data import prepare_raw_url_dataset
 
-RAW_MODEL_PATH = PROJECT_ROOT / "models" / "random_forest_url_set1_raw.joblib"
+RAW_MODEL_PATH = PROJECT_ROOT / "models" / "random_forest_url_set1_raw_psl.joblib"
 
 
 def main() -> None:
@@ -60,7 +60,7 @@ def main() -> None:
         "all_rows": int(len(X)),
         "model": "RandomForestClassifier",
         "n_estimators": 300,
-        "feature_source": "url_feature_extractor.extract_url_features",
+        "feature_source": "url_feature_extractor.extract_url_features with bundled PSL",
     }
 
     print("Held-out domain-fold accuracy:", round(metrics["accuracy"], 4))
@@ -75,13 +75,13 @@ def main() -> None:
     ))
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    (REPORTS_DIR / "raw_url_evaluation_metrics.json").write_text(
+    (REPORTS_DIR / "raw_url_psl_evaluation_metrics.json").write_text(
         json.dumps(metrics, indent=2), encoding="utf-8"
     )
     importance = pd.Series(
         model.feature_importances_, index=FEATURES, name="importance"
     ).sort_values(ascending=False)
-    importance.to_csv(REPORTS_DIR / "raw_url_feature_importance.csv", header=True)
+    importance.to_csv(REPORTS_DIR / "raw_url_psl_feature_importance.csv", header=True)
 
     # Final deployment model learns from all clean raw-URL feature rows.
     final_model = RandomForestClassifier(
@@ -95,8 +95,8 @@ def main() -> None:
             "features": FEATURES,
             "label_mapping": LABEL_MAPPING,
             "training_rows": int(len(X)),
-            "feature_source": "url_feature_extractor.extract_url_features",
-            "feature_extractor_version": "set1-v1",
+            "feature_source": "url_feature_extractor.extract_url_features with bundled PSL",
+            "feature_extractor_version": "set1-psl-v2",
             "holdout_metrics": metrics,
         },
         RAW_MODEL_PATH,

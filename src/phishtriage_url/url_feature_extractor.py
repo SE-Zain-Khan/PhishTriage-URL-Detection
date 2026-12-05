@@ -1,18 +1,28 @@
 """Deterministic Set 1 features computed from a raw URL string.
 
-These explicit definitions are shared by raw-URL training and inference.
-They intentionally do not fetch or open the website.
+The same extractor is used to build training rows and make predictions. It
+does not fetch or open the URL. Public suffix parsing uses tldextract's bundled
+PSL snapshot with network fetching disabled.
 """
 
 from __future__ import annotations
 
 import ipaddress
 import re
+from pathlib import Path
 from urllib.parse import urlsplit
+
+import tldextract
 
 from .feature_columns import FEATURES
 
 _PERCENT_ESCAPE = re.compile(r"%[0-9a-fA-F]{2}")
+_PSL_CACHE = Path(__file__).resolve().parents[2] / "data" / "cache" / "tldextract"
+_PSL_EXTRACT = tldextract.TLDExtract(
+    suffix_list_urls=(),
+    cache_dir=str(_PSL_CACHE),
+    include_psl_private_domains=True,
+)
 
 
 def _parse_url(url: str):
@@ -22,7 +32,6 @@ def _parse_url(url: str):
     if not value:
         raise ValueError("URL cannot be empty.")
 
-    # Accept both complete URLs and host/path values without a scheme.
     candidate = value if "://" in value else f"//{value}"
     parsed = urlsplit(candidate)
     hostname = parsed.hostname
@@ -32,22 +41,14 @@ def _parse_url(url: str):
 
 
 def extract_url_features(url: str) -> dict[str, int | float]:
-    """Return the 18 Set 1 features in canonical model order.
+    """Return 18 URL-only features in the canonical model order.
 
-    Feature definitions:
-    - URL/domain lengths count Python Unicode characters.
-    - TLD is the final hostname label; subdomain count is labels before the
-      final two hostname labels (matching the project's documented rule).
-    - Obfuscated characters are valid percent-encoded octets (%HH); the
-      obfuscation flag also detects @ and xn-- host labels.
-    - Character ratios use the full trimmed URL length as denominator.
-    - Other special characters are non-alphanumeric URL characters except
-      the separately counted '=', '?' and '&'.
+    Subdomains and public-suffix length come from the Public Suffix List.
+    Private suffixes (for example, hosted tenant domains) are treated as
+    suffix boundaries too. Character ratios use the trimmed URL length.
     """
     value, parsed, hostname = _parse_url(url)
     length = len(value)
-    if length == 0:
-        raise ValueError("URL cannot be empty.")
 
     try:
         ipaddress.ip_address(hostname.strip("[]"))
@@ -55,11 +56,16 @@ def extract_url_features(url: str) -> dict[str, int | float]:
     except ValueError:
         is_ip = 0
 
-    host_labels = hostname.split(".") if hostname else []
-    tld_length = len(host_labels[-1]) if len(host_labels) >= 2 and not is_ip else 0
-    subdomain_count = max(0, len(host_labels) - 2) if not is_ip else 0
+    suffix_info = _PSL_EXTRACT(hostname) if not is_ip else None
+    tld_length = len(suffix_info.suffix) if suffix_info else 0
+    subdomain_count = (
+        len([part for part in suffix_info.subdomain.split(".") if part])
+        if suffix_info and suffix_info.subdomain
+        else 0
+    )
 
     encoded_octets = _PERCENT_ESCAPE.findall(value)
+    host_labels = hostname.split(".")
     has_punycode = any(label.startswith("xn--") for label in host_labels)
     has_obfuscation = int(bool(encoded_octets) or "@" in value or has_punycode)
 
@@ -101,5 +107,9 @@ def extract_url_features(url: str) -> dict[str, int | float]:
 
 
 if __name__ == "__main__":
-    demo = "https://secure-login.example.com/account?id=123"
-    print(extract_url_features(demo))
+    for example in [
+        "https://google.com",
+        "https://www.google.com",
+        "https://www.example.co.uk",
+    ]:
+        print(example, extract_url_features(example))

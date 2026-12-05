@@ -10,7 +10,7 @@ from .config import PROJECT_ROOT
 from .feature_columns import FEATURES, LABEL_MAPPING
 from .url_feature_extractor import extract_url_features
 
-MODEL_PATH = PROJECT_ROOT / "models" / "random_forest_url_set1_raw.joblib"
+MODEL_PATH = PROJECT_ROOT / "models" / "random_forest_url_set1_raw_psl.joblib"
 
 
 def predict_url(url: str) -> dict:

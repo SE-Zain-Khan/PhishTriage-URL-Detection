@@ -9,4 +9,4 @@ SPLIT_REPORT = PROJECT_ROOT / "data" / "splits" / "domain_holdout.csv"
 MODEL_PATH = PROJECT_ROOT / "models" / "random_forest_url_set1_tuned.joblib"
 REPORTS_DIR = PROJECT_ROOT / "reports"
 
-RAW_URL_PROCESSED_DATA = PROJECT_ROOT / "data" / "processed" / "phiusiil_raw_url_set1.csv"
+RAW_URL_PROCESSED_DATA = PROJECT_ROOT / "data" / "processed" / "phiusiil_raw_url_set1_psl.csv"

@@ -7,7 +7,7 @@ name = "phishtriage-url-model"
 version = "0.1.0"
 description = "PhiUSIIL Set 1 URL phishing Random Forest workflow"
 requires-python = ">=3.10"
-dependencies = ["pandas>=2.2", "numpy>=1.26", "scikit-learn>=1.5", "joblib>=1.4"]
+dependencies = ["pandas>=2.2", "numpy>=1.26", "scikit-learn>=1.5", "joblib>=1.4", "tldextract>=5.4.0"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
