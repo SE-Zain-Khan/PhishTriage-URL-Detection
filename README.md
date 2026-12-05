@@ -76,6 +76,8 @@ The final command prints the class, class probabilities, and extracted feature v
 
 ### Public-suffix-aware model version
 
-The direct-URL model now uses `tldextract` with its bundled Public Suffix List snapshot and disables network fetching. The extractor uses the PSL to count subdomains and measure suffix length, including private suffix boundaries. The corrected model is saved as `models/random_forest_url_set1_raw_psl.joblib`; the prior raw-URL model remains available for comparison. Re-run the `prepare_raw_url_data`, `train_raw_url`, and `predict_url` commands above after setting up the added dependency.
+The direct-URL model now uses `tldextract` with its bundled Public Suffix List snapshot and disables network fetching. The extractor uses the PSL to count subdomains and measure suffix length, including private suffix boundaries. The corrected model is saved as `models/random_forest_url_set1_raw_psl.joblib`; the prior raw-URL model remains available for comparison.
+
+`python -m phishtriage_url.train_raw_url` evaluates five domain-grouped folds and saves each fold's metrics, pooled out-of-fold metrics, and mean and standard deviation across folds to `reports/raw_url_psl_evaluation_metrics.json`. It also averages feature importance across folds. After evaluation, it fits the deployment model on all clean rows. Re-run the `prepare_raw_url_data`, `train_raw_url`, and `predict_url` commands above after setting up the added dependency.
 
 Live domain reputation (for example, VirusTotal or DNS/WHOIS evidence) is a separate signal. This project does not fabricate reputation values or call an external reputation service; connect a configured provider in the PhishTriage risk-scoring layer.
